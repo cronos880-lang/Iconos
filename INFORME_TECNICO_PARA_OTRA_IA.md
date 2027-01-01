@@ -9,6 +9,8 @@
 **Estado:** aplicación independiente de Windows, instalada y probada inicialmente por el propietario; incorporada y comprobada por el propietario como séptima aplicación en Suite de Programas B V0.3.4.  
 **Objetivo de este documento:** transmitir contexto técnico fiable a otra IA o desarrollador, sin alterar la versión oficial.
 
+> **Actualización del 01/01/2027.** El código fuente incluye correcciones posteriores a V0.1.5 (commits `ccf2431` y `0728176`), descritas en los apartados 2 y 9. El instalador publicado es anterior y **no las contiene**. El número de versión no se ha cambiado y estas correcciones no constituyen una versión aprobada por el propietario.
+
 > **Jerarquía de evidencia.** La estructura, las funciones y las configuraciones descritas a continuación proceden de una lectura del código actual de `main` en GitHub. La instalación y las pruebas de integración en Windows son confirmaciones del propietario recogidas durante el desarrollo, **no** pruebas repetidas al elaborar este informe. Las cuestiones no verificadas se identifican explícitamente.
 
 ## 1. Identidad, alcance y decisiones aprobadas
@@ -36,15 +38,15 @@ Comprobación de 22/12/2026:
 
 - Repositorio público: `cronos880-lang/Iconos`.
 - Rama por defecto: `main`.
-- HEAD de `main`: `82dacc8ec4394a098bbb9c4e15de21d90a8d7e98`.
-- La etiqueta `v0.1.5` apunta al **mismo commit**; comparación `v0.1.5...main`: sin diferencias.
+- La etiqueta `v0.1.5` apunta a `82dacc8ec4394a098bbb9c4e15de21d90a8d7e98`, que era el HEAD de `main` al redactar el informe.
+- **Desde el 01/01/2027 el código fuente ya no es idéntico a la etiqueta**: se añadieron este informe, la corrección de textos (`ccf2431`) y las correcciones de conversión (`0728176`). Para reproducir la versión oficial, usar la etiqueta.
 - Release pública: https://github.com/cronos880-lang/Iconos/releases/tag/v0.1.5
 - Instalador adjunto: `Iconos_Setup_V0.1.5.exe`, **13.876.584 bytes**.
 - Descarga oficial: https://github.com/cronos880-lang/Iconos/releases/download/v0.1.5/Iconos_Setup_V0.1.5.exe
 - Icono de aplicación presente: `assets/Iconos_App.ico` (**13.405 bytes**).
 - No se ha encontrado `AGENTS.md` en la raíz y el árbol completo consultado tampoco contiene otro `AGENTS.md`. Leer cualquier `AGENTS.md` nuevo antes de futuras modificaciones.
 
-La suma SHA-256 `8c3b70a97c64947e41112bdeb86a3e43d44e62bcea806b06504ad4066d607ead` consta en `RELEASE_NOTES_v0.1.5.md`; **no se recalculó el binario** durante la elaboración de este informe. Confirmarla nuevamente al descargar el instalador antes de un análisis de integridad.
+La suma SHA-256 `8c3b70a97c64947e41112bdeb86a3e43d44e62bcea806b06504ad4066d607ead` consta en `RELEASE_NOTES_v0.1.5.md`; **no se recalculó el binario** durante la elaboración de este informe. El 01/01/2027 se comprobó que coincide con la suma que GitHub publica para el archivo adjunto de la Release. Confirmarla nuevamente al descargar el instalador antes de un análisis de integridad.
 
 ## 3. Estructura del repositorio
 
@@ -113,7 +115,7 @@ API pública que conviene preservar:
 - `build_ico(image, options)` → bytes ICO.
 - `validate_ico(raw, expected_sizes=None)` → tupla de tamaños detectados.
 - `convert_file(source, destination, options, overwrite=False)` → ruta creada.
-- Excepción de dominio: `ConversionError`.
+- Excepción de dominio: `ConversionError`; su subclase `DestinationExistsError` indica que el destino ya existe.
 
 Procesamiento real: comprueba extensión y contenido decodificado con Pillow, impone un máximo de **80 millones de píxeles**, aplica orientación EXIF, trabaja en RGBA y realiza remuestreo en representación alfa premultiplicada (`RGBa`) para minimizar halos. En el ICO, tamaños **16–128** se guardan como DIB/BGRA de 32 bits con máscara AND; el tamaño **256** se guarda como PNG. El constructor escribe la cabecera y el directorio ICO con offsets, y llama al validador.
 
@@ -208,16 +210,17 @@ El repositorio incluye pruebas con `unittest`:
 - `tests/test_auto_filter.py`: recomendación con imagen suave y patrón de alto contraste.
 - `tests/test_gui_states.py`: regresión de vista previa y selección al cambiar los desplegables; requiere pantalla gráfica, en caso contrario se omite.
 
-En el desarrollo anterior se informó de **8 pruebas superadas y una gráfica omitida**, pero **no se han vuelto a ejecutar en este informe**. Las pruebas reales en Windows declaradas por el propietario fueron instalación, funcionamiento inicial, apertura desde Suite B V0.3.4 y funcionamiento de las otras seis aplicaciones. No declarar pruebas de actualización posterior, integración en otros sistemas operativos o rendimiento exhaustivo.
+En el desarrollo anterior se informó de **8 pruebas superadas y una gráfica omitida**, pero **no se volvieron a ejecutar al redactar este informe**. El 01/01/2027 se ejecutaron en Linux, con Python 3.12, Pillow 12.3 y pantalla virtual: **12 pruebas superadas**, incluidas las gráficas y tres nuevas. No se han ejecutado en Windows. Las pruebas reales en Windows declaradas por el propietario fueron instalación, funcionamiento inicial, apertura desde Suite B V0.3.4 y funcionamiento de las otras seis aplicaciones. No declarar pruebas de actualización posterior, integración en otros sistemas operativos o rendimiento exhaustivo.
 
-### Cuestiones detectadas para que otra IA las conozca (no se han corregido)
+### Cuestiones detectadas y su estado a 01/01/2027
 
-1. **Textos de estado desactualizados:** `gui.py` aún muestra en su cabecera `V0.1.5 PRUEBAS`; `cli.py` indica `V0.1.0` en la ayuda; `README.md` y `RELEASE_NOTES_v0.1.5.md` conservan frases que afirman que el EXE aún no está publicado o que la Suite no se ha modificado. Esos textos ya **no describen el estado real de distribución**.
-2. **Carreras de nombres en lotes:** la GUI comprueba nombres disponibles antes de llamar a `convert_file`; el motor mantiene protección adicional, pero no se ha certificado comportamiento en escenarios concurrentes extremos.
-3. **Prueba de actualización real pendiente:** el `AppId` y la política de directorio son correctos para el diseño, sin una prueba demostrada entre dos instaladores distintos.
-4. **Distribución y licencias:** no hay `LICENSE` explícito; aclarar antes de conceder reutilización a terceros.
-5. **Seguridad:** validar dimensiones, EXIF, transparencias, límites de memoria y rutas frente a imágenes problemáticas; las pruebas existentes no sustituyen una auditoría de seguridad.
-6. **Interfaz:** comprobar en Windows distintas escalas DPI y resoluciones antes de cambiar geometría, desplazamiento o foco; anteriormente hubo problemas con selección y vista previa.
+1. **Textos de estado desactualizados — corregido** (`ccf2431`): cabecera de la ventana, ayuda de la CLI, `README.md` y `RELEASE_NOTES_v0.1.5.md`. El programa instalado seguirá mostrando `V0.1.5 PRUEBAS` hasta que se genere un instalador nuevo.
+2. **Nombres ocupados durante la conversión — corregido** (`0728176`): si otra aplicación crea el archivo de destino entretanto, la GUI usa el siguiente sufijo libre sin sobrescribir. Cubierto por una prueba que simula el caso.
+3. **Botón «Convertir» bloqueado — detectado y corregido** (`0728176`): un error no previsto (falta de memoria o ciertos PNG/WebP dañados, que Pillow comunica con `SyntaxError`) detenía el hilo y dejaba el botón desactivado. Ahora se informa como error de esa imagen y el lote continúa.
+4. **Imágenes problemáticas — revisado, no auditado:** unas 6.000 imágenes dañadas al azar y cabeceras con dimensiones extremas terminan en conversión o error controlado, sin archivos temporales abandonados. La vista previa aplica ahora el mismo límite de 80 millones de píxeles. No sustituye una auditoría de seguridad.
+5. **Resoluciones y escalas — comprobado solo en Linux:** de 1366×728 a 2560×1400 y escalas del 100 al 200 %, sin controles inaccesibles ni cambios de diseño. **Pendiente en Windows** con escalado DPI real.
+6. **Prueba de actualización real — pendiente:** requiere Windows y dos instaladores distintos.
+7. **Distribución y licencias — pendiente de decisión del propietario:** no hay `LICENSE` explícito; aclarar antes de conceder reutilización a terceros.
 
 Estas observaciones **no constituyen autorización para modificar automáticamente la V0.1.5**.
 
