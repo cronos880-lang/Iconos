@@ -2,9 +2,9 @@
 
 Conversor de imágenes PNG, JPG y WebP a iconos multirresolución `.ico` para Windows.
 
-**Versión oficial:** V0.1.5. Programa independiente, que también puede abrirse desde Suite de Programas B V0.3.4. La Suite actúa solo como lanzador: Iconos conserva su propia instalación y sus actualizaciones.
+**Versión oficial:** V0.1.6. Programa independiente, que también puede abrirse desde Suite de Programas B V0.3.4. La Suite actúa solo como lanzador: Iconos conserva su propia instalación y sus actualizaciones.
 
-**En preparación:** V0.1.6, pendiente de aprobación. Cambios en [RELEASE_NOTES_v0.1.6.md](RELEASE_NOTES_v0.1.6.md).
+**Cambios de esta versión:** [RELEASE_NOTES_v0.1.6.md](RELEASE_NOTES_v0.1.6.md).
 
 ## Funciones
 
@@ -21,7 +21,7 @@ Conversor de imágenes PNG, JPG y WebP a iconos multirresolución `.ico` para Wi
 
 La distribución para Windows se genera con PyInstaller (`onedir`) e Inno Setup 6, que utiliza un `AppId` fijo y permite actualizar sobre la misma instalación. Los instaladores de nuevas versiones no deben eliminar archivos `.ico` personales. El programa no incluye imágenes ni iconos de demostración: solo su icono identificativo.
 
-**Estado de publicación:** el instalador oficial `Iconos_Setup_V0.1.5.exe` está publicado en la [Release v0.1.5](https://github.com/cronos880-lang/Iconos/releases/tag/v0.1.5). No sustituir el instalador oficial probado por una compilación distinta.
+**Estado de publicación:** el instalador oficial `Iconos_Setup_V0.1.6.exe` está publicado en la [Release v0.1.6](https://github.com/cronos880-lang/Iconos/releases/tag/v0.1.6). La anterior, [V0.1.5](https://github.com/cronos880-lang/Iconos/releases/tag/v0.1.5), sigue disponible. No sustituir el instalador oficial probado por una compilación distinta.
 
 ## Licencia y terceros
 

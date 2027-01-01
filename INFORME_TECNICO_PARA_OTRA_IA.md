@@ -9,7 +9,9 @@
 **Estado:** aplicación independiente de Windows, instalada y probada inicialmente por el propietario; incorporada y comprobada por el propietario como séptima aplicación en Suite de Programas B V0.3.4.  
 **Objetivo de este documento:** transmitir contexto técnico fiable a otra IA o desarrollador, sin alterar la versión oficial.
 
-> **Actualización del 01/01/2027.** El código fuente incluye correcciones posteriores a V0.1.5 (commits `ccf2431` y `0728176`), descritas en los apartados 2 y 9. El instalador publicado es anterior y **no las contiene**. El número de versión no se ha cambiado y estas correcciones no constituyen una versión aprobada por el propietario.
+> **Publicación de V0.1.6 (01/01/2027).** El propietario aprobó publicar V0.1.6, que pasa a ser la **última versión oficial** e incluye las correcciones de los apartados 2 y 9. El instalador se compiló con `.github/workflows/instalador-windows.yml` en Windows Server 2022 y se adjuntó con `publicar-release.yml`; SHA-256 `78ae3ad107314e7fd7627e769eab7d9ef70980c3769ede0f776dde05a2268e50`. Las referencias de este informe a V0.1.5 como última versión oficial son anteriores. V0.1.5 se conserva como versión recuperable.
+
+> **Actualización del 01/01/2027, previa a V0.1.6.** El código fuente incluye correcciones posteriores a V0.1.5 (commits `ccf2431` y `0728176`), descritas en los apartados 2 y 9. El instalador V0.1.5 es anterior y **no las contiene**.
 
 > **Jerarquía de evidencia.** La estructura, las funciones y las configuraciones descritas a continuación proceden de una lectura del código actual de `main` en GitHub. La instalación y las pruebas de integración en Windows son confirmaciones del propietario recogidas durante el desarrollo, **no** pruebas repetidas al elaborar este informe. Las cuestiones no verificadas se identifican explícitamente.
 
@@ -210,16 +212,16 @@ El repositorio incluye pruebas con `unittest`:
 - `tests/test_auto_filter.py`: recomendación con imagen suave y patrón de alto contraste.
 - `tests/test_gui_states.py`: regresión de vista previa y selección al cambiar los desplegables; requiere pantalla gráfica, en caso contrario se omite.
 
-En el desarrollo anterior se informó de **8 pruebas superadas y una gráfica omitida**, pero **no se volvieron a ejecutar al redactar este informe**. El 01/01/2027 se ejecutaron en Linux, con Python 3.12, Pillow 12.3 y pantalla virtual: **12 pruebas superadas**, incluidas las gráficas y tres nuevas. No se han ejecutado en Windows. Las pruebas reales en Windows declaradas por el propietario fueron instalación, funcionamiento inicial, apertura desde Suite B V0.3.4 y funcionamiento de las otras seis aplicaciones. No declarar pruebas de actualización posterior, integración en otros sistemas operativos o rendimiento exhaustivo.
+En el desarrollo anterior se informó de **8 pruebas superadas y una gráfica omitida**, pero **no se volvieron a ejecutar al redactar este informe**. El 01/01/2027 se ejecutaron en Linux, con Python 3.12, Pillow 12.3 y pantalla virtual: **12 pruebas superadas**, incluidas las gráficas y tres nuevas. También se superaron en Windows Server 2022 al compilar V0.1.6. Las pruebas reales en Windows declaradas por el propietario fueron instalación, funcionamiento inicial, apertura desde Suite B V0.3.4 y funcionamiento de las otras seis aplicaciones. No declarar pruebas de actualización posterior, integración en otros sistemas operativos o rendimiento exhaustivo.
 
 ### Cuestiones detectadas y su estado a 01/01/2027
 
-1. **Textos de estado desactualizados — corregido** (`ccf2431`): cabecera de la ventana, ayuda de la CLI, `README.md` y `RELEASE_NOTES_v0.1.5.md`. El programa instalado seguirá mostrando `V0.1.5 PRUEBAS` hasta que se genere un instalador nuevo.
+1. **Textos de estado desactualizados — corregido** (`ccf2431`): cabecera de la ventana, ayuda de la CLI, `README.md` y `RELEASE_NOTES_v0.1.5.md`. El instalador V0.1.5 sigue mostrando `V0.1.5 PRUEBAS`; V0.1.6 no.
 2. **Nombres ocupados durante la conversión — corregido** (`0728176`): si otra aplicación crea el archivo de destino entretanto, la GUI usa el siguiente sufijo libre sin sobrescribir. Cubierto por una prueba que simula el caso.
 3. **Botón «Convertir» bloqueado — detectado y corregido** (`0728176`): un error no previsto (falta de memoria o ciertos PNG/WebP dañados, que Pillow comunica con `SyntaxError`) detenía el hilo y dejaba el botón desactivado. Ahora se informa como error de esa imagen y el lote continúa.
 4. **Imágenes problemáticas — revisado, no auditado:** unas 6.000 imágenes dañadas al azar y cabeceras con dimensiones extremas terminan en conversión o error controlado, sin archivos temporales abandonados. La vista previa aplica ahora el mismo límite de 80 millones de píxeles. No sustituye una auditoría de seguridad.
 5. **Resoluciones y escalas — comprobado solo en Linux:** de 1366×728 a 2560×1400 y escalas del 100 al 200 %, sin controles inaccesibles ni cambios de diseño. **Pendiente en Windows** con escalado DPI real.
-6. **Prueba de actualización real — pendiente:** requiere Windows y dos instaladores distintos.
+6. **Prueba de actualización real — superada automáticamente** en Windows Server 2022, de V0.1.5 a V0.1.6: una sola instalación registrada, misma carpeta, archivo del usuario intacto y aplicación abierta. Pendiente de confirmar en el equipo del propietario, incluida la apertura desde Suite B.
 7. **Distribución y licencias — pendiente de decisión del propietario:** no hay `LICENSE` explícito; aclarar antes de conceder reutilización a terceros.
 
 Estas observaciones **no constituyen autorización para modificar automáticamente la V0.1.5**.

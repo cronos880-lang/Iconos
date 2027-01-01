@@ -1,4 +1,4 @@
-# Iconos V0.1.6 — Versión preparada, pendiente de aprobación
+# Iconos V0.1.6
 
 Actualización de mantenimiento sobre V0.1.5. No cambia el diseño ni la forma de crear los iconos.
 
@@ -9,4 +9,8 @@ Actualización de mantenimiento sobre V0.1.5. No cambia el diseño ni la forma d
 
 Se instala sobre la V0.1.5: conserva el identificador y la carpeta de instalación, y no toca los archivos `.ico` del usuario.
 
-La última versión oficial sigue siendo V0.1.5 hasta que el propietario apruebe esta.
+Instalador: `Iconos_Setup_V0.1.6.exe`. No está firmado, por lo que Windows puede avisar de «editor desconocido».
+
+**SHA-256:** `78ae3ad107314e7fd7627e769eab7d9ef70980c3769ede0f776dde05a2268e50`
+
+Comprobado automáticamente en Windows Server 2022: 12 pruebas, instalación sobre la V0.1.5 oficial y apertura de la aplicación.

@@ -1,0 +1,38 @@
+# Publica como Release un instalador ya compilado y probado por «Instalador Windows».
+# No recompila: descarga el archivo de ese proceso y exige que coincida su SHA-256.
+name: Publicar Release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Versión sin la V, por ejemplo 0.1.6
+        required: true
+      proceso:
+        description: Número del proceso «Instalador Windows» que generó el instalador
+        required: true
+      sha256:
+        description: SHA-256 del instalador probado
+        required: true
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+      PROCESO: ${{ inputs.proceso }}
+      SUMA: ${{ inputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar y publicar
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh run download "$PROCESO" --name Iconos_Setup --dir descarga
+          exe="descarga/Iconos_Setup_V$VERSION.exe"
+          echo "${SUMA,,}  $exe" | sha256sum --check
+          # Falla si la Release ya existe: nunca sustituye una publicada.
+          gh release create "v$VERSION" "$exe" --target "$GITHUB_SHA" --title "Iconos V$VERSION" --notes-file "RELEASE_NOTES_v$VERSION.md"
