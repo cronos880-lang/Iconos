@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title Compilacion instalador Iconos V0.1.5
+title Compilacion instalador Iconos V0.1.6
 
 echo [1/4] Localizando Python...
 where py >nul 2>&1
@@ -41,10 +41,10 @@ if not defined ISCC (
 )
 "%ISCC%" "Iconos_Instalador.iss"
 if errorlevel 1 goto :fallo
-if not exist "instalador\Iconos_Setup_V0.1.5.exe" goto :fallo
+if not exist "instalador\Iconos_Setup_V0.1.6.exe" goto :fallo
 
 echo.
-echo Instalador generado en instalador\Iconos_Setup_V0.1.5.exe
+echo Instalador generado en instalador\Iconos_Setup_V0.1.6.exe
 pause
 exit /b 0
 

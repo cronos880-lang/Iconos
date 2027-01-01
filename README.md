@@ -4,6 +4,8 @@ Conversor de imágenes PNG, JPG y WebP a iconos multirresolución `.ico` para Wi
 
 **Versión oficial:** V0.1.5. Programa independiente, que también puede abrirse desde Suite de Programas B V0.3.4. La Suite actúa solo como lanzador: Iconos conserva su propia instalación y sus actualizaciones.
 
+**En preparación:** V0.1.6, pendiente de aprobación. Cambios en [RELEASE_NOTES_v0.1.6.md](RELEASE_NOTES_v0.1.6.md).
+
 ## Funciones
 
 - Selección y vista previa de imágenes.

@@ -55,7 +55,7 @@ _ICON_PNG_BASE64 = (
 class IconosApp(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title('Iconos — V0.1.5')
+        self.title('Iconos — V0.1.6')
         self.geometry(f'{min(960, self.winfo_screenwidth()-80)}x{min(690, self.winfo_screenheight()-120)}')
         self.minsize(700, 460)
         self.configure(bg=BG)
@@ -123,7 +123,7 @@ class IconosApp(tk.Tk):
         tk.Label(header, image=self._header_icon, bg=BG).pack(side='left', padx=(0, 12))
         tk.Label(header, text='ICONOS', bg=BG, fg=TEXT, font=('Segoe UI Semibold', 20)).pack(side='left')
         ttk.Button(header, text='Salir', command=self._exit_app).pack(side='right', padx=(14, 0))
-        tk.Label(header, text='Conversor ICO   ·   V0.1.5', bg=BG, fg=MUTED, font=('Segoe UI', 10)).pack(side='right', pady=9)
+        tk.Label(header, text='Conversor ICO   ·   V0.1.6', bg=BG, fg=MUTED, font=('Segoe UI', 10)).pack(side='right', pady=9)
         # Zona central desplazable: los controles nunca deben quedar fuera de pantalla.
         body_wrap = ttk.Frame(self)
         body_wrap.pack(fill='both', expand=True, padx=12)

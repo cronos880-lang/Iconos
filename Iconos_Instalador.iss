@@ -1,5 +1,5 @@
 #define AppName "Iconos"
-#define AppVersion "0.1.5"
+#define AppVersion "0.1.6"
 #define AppPublisher "Suite de Programas"
 #define AppExeName "Iconos.exe"
 
@@ -13,7 +13,7 @@ DefaultGroupName=Iconos
 PrivilegesRequired=lowest
 UsePreviousAppDir=yes
 OutputDir=instalador
-OutputBaseFilename=Iconos_Setup_V0.1.5
+OutputBaseFilename=Iconos_Setup_V0.1.6
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
