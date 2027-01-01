@@ -7,7 +7,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from pathlib import Path
 from PIL import Image, ImageTk, ImageOps
-from .core import ConversionOptions, ConversionError, EXTENSIONS, SIZES, convert_file
+from .core import ConversionOptions, ConversionError, DestinationExistsError, EXTENSIONS, MAX_PIXELS, SIZES, convert_file
 from .auto_filter import recommend_filter
 
 BG = '#151b25'
@@ -287,11 +287,13 @@ class IconosApp(tk.Tk):
             return
         try:
             with Image.open(self.sources[indices[0]]) as im:
+                if im.width * im.height > MAX_PIXELS:
+                    raise ValueError('La imagen supera el tamaño máximo admitido.')
                 frame = ImageOps.exif_transpose(im).convert('RGBA')
                 frame.thumbnail((190, 190), Image.Resampling.LANCZOS)
                 self.preview = ImageTk.PhotoImage(frame)
                 self.preview_canvas.create_image(103, 103, image=self.preview)
-        except (OSError, ValueError, Image.DecompressionBombError):
+        except (OSError, ValueError, SyntaxError, MemoryError, Image.DecompressionBombError):
             self.preview_canvas.create_text(103, 103, text='Vista previa no disponible', fill=MUTED)
 
     def _update_name_state(self):
@@ -371,13 +373,6 @@ class IconosApp(tk.Tk):
         results = []
         for i, source in enumerate(sources, 1):
             try:
-                base = destination / f'{chosen_name if chosen_name is not None else source.stem}.ico'
-                candidate = base
-                suffix = 1
-                while candidate.exists():
-                    candidate = destination / f'{chosen_name if chosen_name is not None else source.stem}_{suffix}.ico'
-                    suffix += 1
-                # Si otra aplicación crea ese archivo al mismo tiempo, no sobrescribimos.
                 # Selector separado del core; todas las opciones del motor son originales.
                 if filter_choice == 'auto':
                     try:
@@ -389,11 +384,29 @@ class IconosApp(tk.Tk):
                 else:
                     chosen_filter = filter_choice
                     selected_options = options
-                final_path = convert_file(source, candidate, selected_options)
+                stem = chosen_name if chosen_name is not None else source.stem
+                candidate = destination / f'{stem}.ico'
+                suffix = 1
+                while True:
+                    while candidate.exists():
+                        candidate = destination / f'{stem}_{suffix}.ico'
+                        suffix += 1
+                    try:
+                        final_path = convert_file(source, candidate, selected_options)
+                        break
+                    except DestinationExistsError:
+                        # Otra aplicación creó ese archivo entretanto: no se
+                        # sobrescribe y se prueba el siguiente nombre libre.
+                        if not candidate.exists():
+                            raise
                 results.append((source.name, str(final_path), None))
                 self.events.put(('filter_used', source.name, chosen_filter))
-            except (ConversionError, OSError, ValueError) as exc:
-                results.append((source.name, '', str(exc)))
+            except MemoryError:
+                results.append((source.name, '', 'Memoria insuficiente para convertir la imagen.'))
+            except Exception as exc:
+                # Un fallo imprevisto se comunica como error de esa imagen: el hilo
+                # debe terminar siempre para que «Convertir» vuelva a activarse.
+                results.append((source.name, '', str(exc) or type(exc).__name__))
             self.events.put(('progress', i / len(sources) * 100, i, len(sources)))
         self.events.put(('done', results))
 

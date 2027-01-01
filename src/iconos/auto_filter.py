@@ -17,14 +17,18 @@ class FilterSuggestion:
 
 def recommend_filter(path: str | Path) -> FilterSuggestion:
     """Analiza una copia a 160px y devuelve lanczos o bicubic sin guardar nada."""
-    with Image.open(path) as opened:
-        # Limitar imágenes que podrían consumir demasiada memoria al decodificar.
-        if opened.width * opened.height > 80_000_000:
-            raise ValueError('La imagen supera el tamaño máximo admitido.')
-        opened.seek(0)
-        small = ImageOps.exif_transpose(opened)
-        small.thumbnail((160, 160), Image.Resampling.BOX)
-        rgba = small.convert('RGBA')
+    try:
+        with Image.open(path) as opened:
+            # Limitar imágenes que podrían consumir demasiada memoria al decodificar.
+            if opened.width * opened.height > 80_000_000:
+                raise ValueError('La imagen supera el tamaño máximo admitido.')
+            opened.seek(0)
+            small = ImageOps.exif_transpose(opened)
+            small.thumbnail((160, 160), Image.Resampling.BOX)
+            rgba = small.convert('RGBA')
+    # Pillow comunica algunos PNG y WebP dañados mediante SyntaxError.
+    except (SyntaxError, MemoryError) as exc:
+        raise ValueError(f'No se pudo leer la imagen: {exc}') from exc
 
     # Fondo neutro para evaluar también bordes transparentes, sin modificar la imagen.
     composite = Image.new('RGBA', rgba.size, (128, 128, 128, 255))

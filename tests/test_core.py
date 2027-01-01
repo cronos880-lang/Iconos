@@ -3,6 +3,7 @@ import struct
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 from PIL import Image
 from iconos.core import ConversionOptions, ConversionError, SIZES, build_ico, convert_file, validate_ico
 
@@ -48,6 +49,14 @@ class IconosTests(unittest.TestCase):
         with self.assertRaises(ConversionError):
             convert_file(self.png, target)
         self.assertEqual(first, target.read_bytes())
+
+    def test_pillow_syntax_and_memory_errors_are_controlled(self):
+        for error in (SyntaxError('broken PNG file'), MemoryError()):
+            with self.subTest(error=type(error).__name__), \
+                    mock.patch('iconos.core.ImageOps.exif_transpose', side_effect=error):
+                with self.assertRaises(ConversionError):
+                    convert_file(self.png, self.directory / 'dañada.ico')
+                self.assertFalse((self.directory / 'dañada.ico').exists())
 
     def test_invalid_sizes(self):
         with self.assertRaises(ConversionError):

@@ -20,6 +20,10 @@ class ConversionError(Exception):
     """Error controlado de validación o procesamiento."""
 
 
+class DestinationExistsError(ConversionError):
+    """El destino ya existe y no se ha autorizado sobrescribirlo."""
+
+
 @dataclass(frozen=True)
 class ConversionOptions:
     mode: str = 'center'
@@ -52,7 +56,10 @@ def _source_image(path: Path) -> Image.Image:
                 loaded.seek(0)
             oriented = ImageOps.exif_transpose(loaded)
             return oriented.convert('RGBA')
-    except (OSError, ValueError, UnidentifiedImageError, Image.DecompressionBombError) as exc:
+    except MemoryError as exc:
+        raise ConversionError(f'Memoria insuficiente para abrir {path.name}.') from exc
+    # Pillow comunica algunos PNG y WebP dañados mediante SyntaxError.
+    except (OSError, ValueError, SyntaxError, UnidentifiedImageError, Image.DecompressionBombError) as exc:
         raise ConversionError(f'No se pudo leer la imagen {path.name}: {exc}') from exc
 
 
@@ -187,7 +194,7 @@ def convert_file(source: str | Path, destination: str | Path, options: Conversio
     if not dst.parent.is_dir():
         raise ConversionError('La carpeta de destino no existe.')
     if dst.exists() and not overwrite:
-        raise ConversionError(f'Ya existe: {dst.name}. No se ha sobrescrito.')
+        raise DestinationExistsError(f'Ya existe: {dst.name}. No se ha sobrescrito.')
     original = _source_image(src)
     payload = build_ico(original, options)
     tmp_name = None
@@ -198,7 +205,7 @@ def convert_file(source: str | Path, destination: str | Path, options: Conversio
             fp.flush()
             os.fsync(fp.fileno())
         if dst.exists() and not overwrite:
-            raise ConversionError(f'Ya existe: {dst.name}. No se ha sobrescrito.')
+            raise DestinationExistsError(f'Ya existe: {dst.name}. No se ha sobrescrito.')
         # Alta seguridad: crear destino sin reemplazar, evita carreras al escribir.
         if not overwrite:
             created = False
@@ -222,7 +229,7 @@ def convert_file(source: str | Path, destination: str | Path, options: Conversio
             tmp_name = None
         return dst
     except FileExistsError as exc:
-        raise ConversionError(f'Ya existe: {dst.name}. No se ha sobrescrito.') from exc
+        raise DestinationExistsError(f'Ya existe: {dst.name}. No se ha sobrescrito.') from exc
     except OSError as exc:
         raise ConversionError(f'Error escribiendo el destino: {exc}') from exc
     finally:
