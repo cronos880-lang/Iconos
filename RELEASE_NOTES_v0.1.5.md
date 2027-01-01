@@ -13,6 +13,6 @@ Instalador oficial probado por el usuario en Windows: `Iconos_Setup_V0.1.5.exe`.
 
 **SHA-256:** `8c3b70a97c64947e41112bdeb86a3e43d44e62bcea806b06504ad4066d607ead`
 
-El instalador debe adjuntarse a una GitHub Release cuando esté disponible el mecanismo de subida de binarios. No confundir estos archivos de documentación con una Release publicada.
+El instalador está publicado como archivo adjunto de la [Release v0.1.5](https://github.com/cronos880-lang/Iconos/releases/tag/v0.1.5).
 
-La Suite de Programas B V0.3.3 no ha sido modificada. No se incluyen imágenes ni iconos de muestra.
+Suite de Programas B V0.3.4 puede abrir Iconos como aplicación independiente. No se incluyen imágenes ni iconos de muestra.

@@ -6,7 +6,7 @@ from .core import ConversionError, ConversionOptions, SIZES, EXTENSIONS, convert
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(prog='iconos', description='Iconos V0.1.0 - conversión ICO multirresolución')
+    parser = argparse.ArgumentParser(prog='iconos', description='Iconos V0.1.5 - conversión ICO multirresolución')
     parser.add_argument('sources', nargs='+', type=Path, help='Imágenes PNG, JPG, WebP')
     parser.add_argument('-d', '--destino', type=Path, required=True, help='Carpeta de salida existente')
     parser.add_argument('--modo', choices=('center', 'crop', 'stretch'), default='center')

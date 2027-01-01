@@ -2,7 +2,7 @@
 
 Conversor de imágenes PNG, JPG y WebP a iconos multirresolución `.ico` para Windows.
 
-**Versión oficial:** V0.1.5. Programa independiente, compatible con su futura integración en Suite de Programas B V0.3.3. La Suite no ha sido modificada.
+**Versión oficial:** V0.1.5. Programa independiente, que también puede abrirse desde Suite de Programas B V0.3.4. La Suite actúa solo como lanzador: Iconos conserva su propia instalación y sus actualizaciones.
 
 ## Funciones
 
@@ -19,7 +19,7 @@ Conversor de imágenes PNG, JPG y WebP a iconos multirresolución `.ico` para Wi
 
 La distribución para Windows se genera con PyInstaller (`onedir`) e Inno Setup 6, que utiliza un `AppId` fijo y permite actualizar sobre la misma instalación. Los instaladores de nuevas versiones no deben eliminar archivos `.ico` personales. El programa no incluye imágenes ni iconos de demostración: solo su icono identificativo.
 
-**Estado de publicación:** la publicación del instalador `Iconos_Setup_V0.1.5.exe` como archivo adjunto de una GitHub Release está pendiente hasta verificar la subida del binario. No sustituir el instalador oficial probado por una compilación distinta.
+**Estado de publicación:** el instalador oficial `Iconos_Setup_V0.1.5.exe` está publicado en la [Release v0.1.5](https://github.com/cronos880-lang/Iconos/releases/tag/v0.1.5). No sustituir el instalador oficial probado por una compilación distinta.
 
 ## Licencia y terceros
 
